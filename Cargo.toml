@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/recomp", "crates/runtime"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+nds = { git = "https://github.com/To-Recomp/nds-core.git", branch = "main" }
+nds-frontend = { git = "https://github.com/To-Recomp/nds-core.git", branch = "main" }
+nds-lift = { git = "https://github.com/To-Recomp/nds-core.git", branch = "main" }
+nds-romcfg = { git = "https://github.com/To-Recomp/nds-core.git", branch = "main" }
+
+[profile.release]
+opt-level = 3
+debug = false
