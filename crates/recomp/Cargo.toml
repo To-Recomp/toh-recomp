@@ -1,0 +1,11 @@
+[package]
+name = "toh-recomp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+lifted = ["toh-recomp-runtime/lifted"]
+
+[dependencies]
+toh-recomp-runtime = { path = "../runtime" }
