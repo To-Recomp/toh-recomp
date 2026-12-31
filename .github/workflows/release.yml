@@ -1,0 +1,68 @@
+name: Release
+
+# Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, published as a pre-release) tests, builds the Linux and Windows archives and
+# publishes them with SHA256SUMS. The archives hold the interpreter build: no code translated from the game.
+# workflow_dispatch is a dry run: artifacts, no release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: linux-x86_64
+          - os: windows-latest
+            name: windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2-dev libudev-dev pkg-config
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - name: Archive
+        shell: bash
+        run: |
+          d="toh-recomp-${{ matrix.name }}"
+          mkdir -p "$d" dist
+          cp README.md LICENSE "$d/"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp target/release/toh-recomp.exe "$d/"
+            7z a "dist/$d.zip" "$d" > /dev/null
+          else
+            cp target/release/toh-recomp "$d/"
+            tar -czf "dist/$d.tar.gz" "$d"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: dist/*
+          retention-days: 7
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; *) pre= ;; esac
+          (cd dist && sha256sum toh-recomp-* > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --title "toh-recomp $GITHUB_REF_NAME" --generate-notes $pre

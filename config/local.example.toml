@@ -1,0 +1,2 @@
+# Copy to config/local.toml (ignored by git). Only read by a build with `--features lifted`.
+rom = "/path/to/your/tales-of-hearts.nds"

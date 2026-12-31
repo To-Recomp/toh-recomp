@@ -1,0 +1,12 @@
+# Never commit game data. Players bring their own copy.
+*.nds
+*.srl
+*.sav
+*.dsv
+*.png
+*.wav
+
+# Local configuration (ROM path) and build output (the lifted code lives there)
+/config/local.toml
+/.cargo/
+/target/
