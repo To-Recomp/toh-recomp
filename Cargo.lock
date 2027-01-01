@@ -1038,7 +1038,7 @@ dependencies = [
 [[package]]
 name = "nds"
 version = "0.1.0"
-source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#63c2ad188ec3e21dc7cad51ef196ebf3ddbe9706"
+source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#bee360bdeb7e9be66de6d7752a2bd1e08f3a45f7"
 dependencies = [
  "bitflags 2.13.3",
  "nds-state",
@@ -1047,7 +1047,7 @@ dependencies = [
 [[package]]
 name = "nds-frontend"
 version = "0.1.0"
-source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#63c2ad188ec3e21dc7cad51ef196ebf3ddbe9706"
+source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#bee360bdeb7e9be66de6d7752a2bd1e08f3a45f7"
 dependencies = [
  "cpal",
  "gilrs",
@@ -1062,7 +1062,7 @@ dependencies = [
 [[package]]
 name = "nds-lift"
 version = "0.1.0"
-source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#63c2ad188ec3e21dc7cad51ef196ebf3ddbe9706"
+source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#bee360bdeb7e9be66de6d7752a2bd1e08f3a45f7"
 dependencies = [
  "nds",
 ]
@@ -1070,7 +1070,7 @@ dependencies = [
 [[package]]
 name = "nds-romcfg"
 version = "0.1.0"
-source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#63c2ad188ec3e21dc7cad51ef196ebf3ddbe9706"
+source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#bee360bdeb7e9be66de6d7752a2bd1e08f3a45f7"
 dependencies = [
  "sha1",
 ]
@@ -1078,7 +1078,7 @@ dependencies = [
 [[package]]
 name = "nds-state"
 version = "0.1.0"
-source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#63c2ad188ec3e21dc7cad51ef196ebf3ddbe9706"
+source = "git+https://github.com/To-Recomp/nds-core.git?branch=main#bee360bdeb7e9be66de6d7752a2bd1e08f3a45f7"
 
 [[package]]
 name = "nix"

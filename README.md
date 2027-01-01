@@ -49,9 +49,12 @@ edition, the parts that differ run on the interpreter.
 ## Status
 
 With the Anime Movie Edition on Linux: boot, opening movie, title, new game, the first events, walking around Seaple
-village, the menu, saving at a memory circle and loading that save. On Windows: the first 12,000 frames of a new game and
-loading that save, with the same picture and sound output as Linux. The CG Movie Edition was run up to its opening
-movie, on Linux. **Not checked: battles**, anything past the first village, a physical gamepad, listening to the sound.
+village, the menu, saving at a memory circle and loading that save, then the road west up to the cape shrine. Battles:
+the first tutorial fight and random encounters with Sing alone (attacks, artes, guard, target switch, pause, battle
+menu, items, results, learning a skill, game over). On Windows: the first 12,000 frames of a new game, loading a save,
+and a replayed road battle with the same sampled frames as Linux. The CG Movie Edition was run up to its opening movie,
+on Linux. **Not checked:** battles with companions, bosses, anything past the shrine, a physical gamepad, listening to
+the sound.
 
 ## Legal
 
