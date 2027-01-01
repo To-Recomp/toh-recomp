@@ -48,13 +48,13 @@ edition, the parts that differ run on the interpreter.
 
 ## Status
 
-With the Anime Movie Edition on Linux: boot, opening movie, title, new game, the first events, walking around Seaple
-village, the menu, saving at a memory circle and loading that save, then the road west up to the cape shrine. Battles:
-the first tutorial fight and random encounters with Sing alone (attacks, artes, guard, target switch, pause, battle
-menu, items, results, learning a skill, game over). On Windows: the first 12,000 frames of a new game, loading a save,
-and a replayed road battle with the same sampled frames as Linux. The CG Movie Edition was run up to its opening movie,
-on Linux. **Not checked:** battles with companions, bosses, anything past the shrine, a physical gamepad, listening to
-the sound.
+With the Anime Movie Edition on Linux: boot, opening movie, title, new game, the story up to the town of Kyunos (Seaple
+village, the cape shrine, Kohaku's Spir Maze), the menu, saving and loading. Battles: tutorial fights, maze and road
+encounters with Sing alone (attacks, artes, guard, target switch, pause, battle menu, using an item, results, learning a
+skill, game over). The boot and title music matches DeSmuME; the window holds 60 fps and a gamepad drives the title and
+new game. The CG Movie Edition plays up to the first tutorial battle, won. On Windows: tests, and a replayed battle with
+the same frame as Linux. Long battles were kept alive by writing Sing's HP. **Not checked:** battles with companions,
+bosses, anything past Kyunos, a battle played with a gamepad, battle audio against a reference, a physical gamepad.
 
 ## Legal
 
